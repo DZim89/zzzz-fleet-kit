@@ -1,0 +1,11 @@
+{
+  "name": "zzzz-fleet-kit",
+  "displayName": "ZzzZ Fleet Kit",
+  "version": "0.1.0",
+  "description": "Skills for running several AI coding agents on one repository without stepping on each other: scoped commits, session close-outs, PRs driven to green, and a cross-AI skill canary.",
+  "author": {
+    "name": "ZzzZDevelopment"
+  },
+  "license": "MIT",
+  "keywords": ["multi-agent", "git", "pull-requests", "workflow", "skills", "codex", "antigravity"]
+}

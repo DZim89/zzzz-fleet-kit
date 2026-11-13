@@ -1,0 +1,12 @@
+{
+  "name": "zzzzdevelopment",
+  "interface": { "displayName": "ZzzZDevelopment" },
+  "plugins": [
+    {
+      "name": "zzzz-fleet-kit",
+      "source": { "source": "local", "path": "./zzzz-fleet-kit" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer tools"
+    }
+  ]
+}

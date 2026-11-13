@@ -1,0 +1,15 @@
+{
+  "name": "zzzzdevelopment",
+  "owner": { "name": "ZzzZDevelopment" },
+  "metadata": { "description": "ZzzZDevelopment's public plugins for multi-agent AI coding." },
+  "plugins": [
+    {
+      "name": "zzzz-fleet-kit",
+      "source": "./zzzz-fleet-kit",
+      "description": "Skills for running several AI coding agents on one repository without stepping on each other.",
+      "version": "0.1.0",
+      "author": { "name": "ZzzZDevelopment" },
+      "category": "development"
+    }
+  ]
+}
