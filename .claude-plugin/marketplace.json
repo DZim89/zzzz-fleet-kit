@@ -6,8 +6,8 @@
     {
       "name": "zzzz-fleet-kit",
       "source": "./zzzz-fleet-kit",
-      "description": "Skills for running several AI coding agents on one repository without stepping on each other.",
-      "version": "0.1.0",
+      "description": "Skills for running several AI coding agents on one repository without stepping on each other, including which development config a session may touch.",
+      "version": "0.1.1",
       "author": { "name": "ZzzZDevelopment" },
       "category": "development"
     }

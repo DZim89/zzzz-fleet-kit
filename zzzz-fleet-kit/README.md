@@ -8,6 +8,7 @@ tools (Claude, Codex, Antigravity, Cursor and local models) on one codebase.
 
 | Skill | What it does |
 |---|---|
+| `config-resolve` | Names the one development config this session may read, and stops when that name is missing or ambiguous instead of inventing a file or overwriting another session's `.env`. |
 | `scoped-commit` | Commits only the files you approved while other sessions keep changing the same checkout, and proves nothing else was swept in. |
 | `session-close-out` | Ends a session with one honest log entry: what was verified, what still needs checking (with the exact command), and the next step. It leaves the status file alone while another agent is writing it. |
 | `pr-to-green` | Works an open pull request through conflicts, failing checks and review comments to a green state without force-pushing anyone's branch or skipping tests, then hands it back for a human to merge. |
@@ -18,6 +19,7 @@ tools (Claude, Codex, Antigravity, Cursor and local models) on one codebase.
 - Skills only. No hooks, no MCP servers, no scripts that run on their own.
 - No network calls of its own and no data collection. The `pr-to-green` skill asks the agent to
   use the GitHub CLI (`gh`) you already have, against repositories you already have access to.
+  `config-resolve` only reads git and the project's own docs. It does not print config values.
 - Skills may suggest `git` and `pre-commit` commands. The agent runs them in your terminal under
   your own tool permissions, and nothing is pushed unless you ask.
 
