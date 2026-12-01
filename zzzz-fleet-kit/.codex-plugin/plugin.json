@@ -1,20 +1,23 @@
 {
   "name": "zzzz-fleet-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Skills for running several AI coding agents on one repository without stepping on each other.",
   "author": { "name": "ZzzZDevelopment" },
   "license": "MIT",
-  "keywords": ["multi-agent", "git", "pull-requests", "workflow", "skills"],
+  "keywords": ["multi-agent", "git", "worktrees", "pull-requests", "minecraft", "workflow", "skills"],
   "skills": "./skills/",
   "extensions": {
     "com.openai.interface": {
       "displayName": "ZzzZ Fleet Kit",
       "shortDescription": "Run many AI agents on one repo",
-      "longDescription": "ZzzZ Fleet Kit is a set of skills for people who point more than one AI coding agent at the same repository. It commits only the files you approved while other sessions keep working, closes each session with an honest record of what was and wasn't verified, drives an open pull request to green without rewriting anyone's branch, and checks in one line whether a given AI tool can see your skills at all. Skills only: no network calls, no hooks, no MCP servers, no data collection.",
+      "longDescription": "ZzzZ Fleet Kit is a set of skills for people who point more than one AI coding agent at the same repository. Agents claim paths, take a branch and a locked worktree, and commit only the files you approved. A Minecraft kid-safety gate blocks player-facing changes unless a different reviewer rates them G or PG. Pull requests open with an honest verified-versus-not body, and a stuck pull request is driven to green without rewriting anyone's branch. Each session closes with a record of what was and wasn't verified. A one-line canary checks whether a given AI tool can see the skills at all. Skills only: no hooks, no MCP servers, no data collection.",
       "developerName": "ZzzZDevelopment",
       "category": "Developer tools",
       "capabilities": [],
       "defaultPrompt": [
+        "Claim a lane and a worktree so this session does not collide with the other agents",
+        "Run the Minecraft kid-safety gate before this player-facing change is committed",
+        "Open a reviewable pull request for this branch",
         "Commit only the files I approved and leave the other session's changes alone",
         "Close out this session and record what was verified",
         "Get this pull request to green without rewriting the branch"

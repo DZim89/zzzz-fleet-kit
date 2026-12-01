@@ -11,7 +11,9 @@ checks pass, then says it is ready. A human merges.
 ## Not for
 
 - Merging, approving, or self-reviewing. This skill stops at mergeable.
-- A security review of the diff or the end-of-session record (`session-close-out`).
+- Opening the pull request or writing its first body. That is `pr-hygiene`.
+- A security review of the diff, a kid-safety decision (`minecraft-kid-safety`), or the
+  end-of-session record (`session-close-out`).
 
 ## Rules
 
