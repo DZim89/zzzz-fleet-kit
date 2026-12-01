@@ -1,20 +1,21 @@
 {
   "name": "zzzz-fleet-kit",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Skills for running several AI coding agents on one repository without stepping on each other.",
   "author": { "name": "ZzzZDevelopment" },
   "license": "MIT",
-  "keywords": ["multi-agent", "git", "pull-requests", "workflow", "skills"],
+  "keywords": ["multi-agent", "git", "pull-requests", "workflow", "skills", "config"],
   "skills": "./skills/",
   "extensions": {
     "com.openai.interface": {
       "displayName": "ZzzZ Fleet Kit",
       "shortDescription": "Run many AI agents on one repo",
-      "longDescription": "ZzzZ Fleet Kit is a set of skills for people who point more than one AI coding agent at the same repository. It commits only the files you approved while other sessions keep working, closes each session with an honest record of what was and wasn't verified, drives an open pull request to green without rewriting anyone's branch, and checks in one line whether a given AI tool can see your skills at all. Skills only: no network calls, no hooks, no MCP servers, no data collection.",
+      "longDescription": "ZzzZ Fleet Kit is a set of skills for people who point more than one AI coding agent at the same repository. It names the one development config a session may read and stops when that name is missing or ambiguous, commits only the files you approved while other sessions keep working, closes each session with an honest record of what was and wasn't verified, drives an open pull request to green without rewriting anyone's branch, and checks in one line whether a given AI tool can see your skills at all. Skills only: no network calls, no hooks, no MCP servers, no data collection.",
       "developerName": "ZzzZDevelopment",
       "category": "Developer tools",
       "capabilities": [],
       "defaultPrompt": [
+        "Resolve the development config and leave the other session's .env alone",
         "Commit only the files I approved and leave the other session's changes alone",
         "Close out this session and record what was verified",
         "Get this pull request to green without rewriting the branch"
