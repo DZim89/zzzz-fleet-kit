@@ -1,6 +1,6 @@
 {
   "name": "zzzz-fleet-kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Skills for running several AI coding agents on one repository without stepping on each other.",
   "author": { "name": "ZzzZDevelopment" },
   "license": "MIT",
