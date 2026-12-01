@@ -1,0 +1,34 @@
+name: Minecraft ops
+description: Bedrock world, add-on, pack lock, or fleet-host BDS work that should follow minecraft-ops.
+title: "[minecraft-ops] "
+labels: []
+body:
+  - type: dropdown
+    id: side
+    attributes:
+      label: Which side
+      description: One issue owns one side. Host deploy is not done from the world/add-on repo.
+      options:
+        - World / add-on (packs, Script API, lock file, server templates, design docs)
+        - Fleet host (BDS, backup, pack loader, watchdog, network)
+        - Unsure — need the map in docs/fleet-map.md
+    validations:
+      required: true
+  - type: textarea
+    id: ask
+    attributes:
+      label: Ask
+      description: What should change. No live world paths, RCON, or account logins.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: Bedrock only (no Java/Forge/Fabric/Geyser).
+          required: true
+        - label: No secrets, world saves, or vendored pack zips in this issue.
+          required: true
+        - label: Community packs stay pinned (version, license, SHA-256) and are not copied into git.
+          required: true

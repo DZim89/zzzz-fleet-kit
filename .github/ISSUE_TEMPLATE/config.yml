@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Skill canary
+    url: https://github.com/DZim89/zzzz-fleet-kit#install
+    about: Ask "skill canary" in the tool first; do not open an issue until that line is missing.
