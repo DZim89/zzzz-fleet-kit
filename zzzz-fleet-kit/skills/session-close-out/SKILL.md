@@ -31,7 +31,9 @@ create `JOURNAL.md` at the repository root; don't invent a structure without ask
 3. **The status file has a concurrency gate.** If the log or status file changed in the last
    30 minutes from another session, or today's entries show another agent mid-task, leave the
    status file alone and say so in your entry. Status that is a little stale is cheaper than
-   status that two writers corrupted.
+   status that two writers corrupted. If `parallel-coordination` left a lane file, update the
+   note in your own lane instead of the shared status file. Release your `worktree-lease` only
+   when your tree is clean.
 4. **Point at live sources instead of copying numbers.** Cite the file or command that owns a
    number so the entry doesn't freeze a value that will change.
 

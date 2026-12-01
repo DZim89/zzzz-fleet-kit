@@ -85,8 +85,8 @@ step 1 showed.
 
 - A file you edited "reverts" while you work: another agent's commit ran a hook that stashed
   unstaged changes. Stage early and verify through the index.
-- Two branches checked out through one worktree cause lock failures. Give each agent its own
-  worktree (`git worktree add`).
+- Two branches checked out through one worktree cause lock failures. Lease a checkout with
+  `worktree-lease` instead of adding a second branch to this tree.
 - Don't report a commit you can't see in `git show`. Report the hash, the file count and the
   hook result, nothing more.
 
