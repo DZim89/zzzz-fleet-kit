@@ -58,9 +58,11 @@ git show-ref --verify --quiet "refs/remotes/origin/$BRANCH" && echo "REMOTE EXIS
 
 Either line means pick a different slug. Do not append a random tail onto someone else's branch, and do not check theirs out.
 
-### 4. Create it
+### 4. Create it only if this checkout is where you will work
 
-From a clean tree, on the default branch you just fetched:
+If the next step is `worktree-lease`, stop here. The name is chosen and proven free. The lease creates it with `git worktree add -b`. Checking it out in this tree first makes that command fail, because one branch can be checked out only once.
+
+From a clean tree, when this checkout is the one you will edit:
 
 ```bash
 git checkout -b "$BRANCH"
@@ -70,7 +72,7 @@ Do not use `checkout -B` or `branch -f`. Those move a branch that may already ex
 
 ## Done when
 
-`git branch --show-current` prints the new name, and both show-ref checks were empty before you created it.
+Both show-ref checks were empty, and either `git branch --show-current` prints the new name or you passed that exact name to `worktree-lease` to create.
 
 ## Stop if
 

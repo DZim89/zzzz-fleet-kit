@@ -23,8 +23,8 @@ tools (Claude, Codex, Antigravity, Cursor and local models) on one codebase.
 Use them in this order on a fleet run. Skip a step when it does not apply.
 
 1. `parallel-coordination` — claim paths. Game content stays in the game repo. Deploy and host config stay in the fleet repo.
-2. `branch-naming` — name the branch.
-3. `worktree-lease` — take a private checkout.
+2. `branch-naming` — choose a free name. Leave it unchecked when a worktree is next.
+3. `worktree-lease` — create that branch in a private checkout.
 4. Do the work inside that checkout.
 5. `minecraft-kid-safety` — when players will see or hear the change, and before you commit it.
 6. `scoped-commit` — commit only the approved files.

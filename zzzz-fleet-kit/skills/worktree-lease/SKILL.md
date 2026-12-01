@@ -66,9 +66,15 @@ fi
 TOP=$(git rev-parse --show-toplevel)
 REPO=$(basename "$TOP")
 DEST="$(dirname "$TOP")/${REPO}.worktrees/${SAFE}"
-git worktree add -b "$BRANCH" "$DEST" "$ORIGIN_BASE"
+if git show-ref --verify --quiet "refs/heads/$BRANCH"; then
+  git worktree add "$DEST" "$BRANCH"
+else
+  git worktree add -b "$BRANCH" "$DEST" "$ORIGIN_BASE"
+fi
 git worktree lock --reason "$AGENT $BRANCH until $EXPIRES" "$DEST"
 ```
+
+`worktree add` without `-b` is only for a branch that exists and is not checked out anywhere. If it is already checked out, stop. Do not move that checkout.
 
 Write `$LEASE/lease.json` immediately after:
 
