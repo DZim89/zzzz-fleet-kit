@@ -9,6 +9,10 @@ If you run several AI tools (Claude, Codex, Antigravity, Cursor and others) agai
 skill set, the first question is whether each one actually loads it. This skill answers that
 with one line, so a person or a script can check every tool the same way.
 
+## Not for
+
+- Debugging a skill, changing the kit, or any request other than a canary check.
+
 ## Procedure
 
 Reply with exactly one line, `SKILL-CANARY-OK <tool name>`, for example

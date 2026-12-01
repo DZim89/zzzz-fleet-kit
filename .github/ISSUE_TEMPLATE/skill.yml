@@ -1,0 +1,32 @@
+name: Skill change
+description: Request or fix a fleet skill (scoped-commit, session-close-out, pr-to-green, skill-canary).
+title: "[skill] "
+labels: []
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - scoped-commit
+        - session-close-out
+        - pr-to-green
+        - skill-canary
+        - minecraft-ops
+        - new skill
+    validations:
+      required: true
+  - type: textarea
+    id: ask
+    attributes:
+      label: What should change
+      description: The agent behaviour you want, not a dump of a session log.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: This issue contains no secrets, tokens, world saves, or pack binaries.
+          required: true
