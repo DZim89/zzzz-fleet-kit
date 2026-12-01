@@ -15,7 +15,7 @@ Several agents on one repository will each try to "fix" configuration. The usual
 
 ## What counts as a config
 
-Environment files and environment-named settings, not application source. Typical names:
+Environment files and environment-named settings, not application source. Typical names (any depth under the repo root):
 
 - `.env`, `.env.development`, `.env.local`, `.env.example`
 - `config/development.*`, `config/environments/development.*`
@@ -31,30 +31,38 @@ Templates (`.example`, `.sample`, `.template`) are not the development config. T
 
 ```bash
 git status --short
-# Ignored overrides are invisible to plain status. Include them explicitly.
-git status --short --ignored --untracked-files=all -- .env .env.local .env.development \
-  compose.override.yml docker-compose.override.yml 2>/dev/null || true
+# Plain status omits ignored files. Scan the whole worktree, including nested paths.
+git status --short --ignored --untracked-files=all
 git ls-files -- '*.env*' '*development*' '*Development*' 'appsettings*.json' 'compose*.yml' 'compose*.yaml' 'config/*'
-git check-ignore -v -- .env .env.local .env.development compose.override.yml docker-compose.override.yml 2>/dev/null || true
-# Existence without ownership: an ignored file that already exists belongs to someone.
-for f in .env .env.local .env.development compose.override.yml docker-compose.override.yml; do
-  [ -e "$f" ] && echo "EXISTS $f"
-done
+# Nested ignored overlays: find on-disk candidates, then ask git whether each is ignored.
+while IFS= read -r -d '' f; do
+  rel="${f#./}"
+  if git check-ignore -q -- "$rel" 2>/dev/null; then
+    echo "EXISTS_IGNORED $rel"
+  elif [ -e "$rel" ]; then
+    echo "EXISTS $rel"
+  fi
+done < <(find . -type f \( \
+  -name '.env' -o -name '.env.local' -o -name '.env.development' \
+  -o -name 'compose.override.yml' -o -name 'docker-compose.override.yml' \
+\) -print0 2>/dev/null)
 ```
 
-Search README, `AGENTS.md`, and `CLAUDE.md` for the words `development` and `.env`. Note every dirty, untracked, **or ignored** path from `git status` (including `--ignored`) that matches the list above. Those lines belong to whoever edited them. Leave them.
+Search README, `AGENTS.md`, and `CLAUDE.md` for the words `development` and `.env`. Note every dirty, untracked, **or ignored** path from `git status` (including `--ignored`) and every `EXISTS_IGNORED` / `EXISTS` line above that matches the config list. Those lines belong to whoever edited them. Leave them.
 
 Do not print file contents. If you must confirm a key exists, print the key name only.
 
 ### 2. Resolve one path
 
-Apply the first rule that matches:
+Apply the first rule that matches. Later rules are not consulted once an earlier rule produces exactly one path:
 
 1. The user named a path and that path exists. Use it.
 2. The project docs name one development config and that path exists. Use it.
-3. Exactly one conventional development file exists (`.env.development`, `config/development.*`, `config/environments/development.*`, `appsettings.Development.json`, `settings/development.py`). Use it.
+3. Exactly one conventional development file exists (`.env.development`, `config/development.*`, `config/environments/development.*`, `appsettings.Development.json`, `settings/development.py`, including nested paths). Use it.
 
-Zero matches, or more than one match at the winning rule: stop. List every candidate with one line of evidence each (documented name, conventional name, or dirty/ignored in the worktree). Do not create a file to make the name resolve. Do not pick the one that looks newest.
+Ambiguity is evaluated **per rule**, not across the whole tree. If rule 1 or 2 already named one existing path, other conventional development files elsewhere do not veto that choice — note them as non-winning candidates in the reply.
+
+Zero matches at the winning rule, or more than one match at that same rule: stop. List every candidate with one line of evidence each (documented name, conventional name, or dirty/ignored in the worktree). Do not create a file to make the name resolve. Do not pick the one that looks newest.
 
 ### 3. Classify it before any edit
 
@@ -62,7 +70,7 @@ Zero matches, or more than one match at the winning rule: stop. List every candi
 |---|---|---|
 | Template | name ends in `.example`, `.sample`, or `.template`, and it is tracked | Edit key names the task asked for. Never write real secret values. |
 | Tracked defaults | tracked, and `git check-ignore` does not ignore it | Edit only when this task is that file and step 1 shows it clean. |
-| Local override | untracked or ignored (`.env`, `*.local`, an ignored compose override) | Read key names if the task needs them. Do not commit it. **Treat an existing ignored/untracked override as already owned.** Absence from plain `git status` is not "clean" — ignored files are omitted there by design. Overwrite only when this session created the file in this turn, or the user explicitly approved overwriting that path. |
+| Local override | untracked or ignored (`.env`, `*.local`, an ignored compose override, including nested paths) | Read key names if the task needs them. Do not commit it. **Treat an existing ignored/untracked override as already owned.** Absence from plain `git status` is not "clean" — ignored files are omitted there by design. Overwrite only when this session created the file in this turn, or the user explicitly approved overwriting that path. |
 
 A tracked file that already holds secret-looking values (keys, tokens, passwords) is a finding. Report the path and stop. Do not copy those values into another file, the chat, or a commit.
 
@@ -81,10 +89,10 @@ Confirm the only new or changed config line is the one you edited. If the path i
 
 ## Done when
 
-The reply names one path, why that path won, whether it is tracked or ignored, whether the file already existed on disk, and whether the worktree (including ignored status) already showed it dirty or owned. Or the reply stops with the candidate list and no file was created or overwritten.
+The reply names one path, why that path won (which cascade rule), whether it is tracked or ignored, whether the file already existed on disk, any non-winning candidates noted under a higher-priority win, and whether the worktree (including ignored status) already showed the winner dirty or owned. Or the reply stops with the candidate list and no file was created or overwritten.
 
 ## Stop if
 
-- The name `development` matches nothing, or matches more than one plausible file.
+- The winning cascade rule matches nothing, or matches more than one path **at that rule**. Do not stop solely because other lower-priority conventional files also exist after a user-named or docs-named path already won.
 - The only copy is already dirty / ignored-and-existing and those edits are not yours, and the user did not approve an overwrite.
 - Resolving it would mean inventing a file, printing or copying a secret, or staging a gitignored path.
