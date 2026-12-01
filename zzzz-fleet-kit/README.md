@@ -2,7 +2,10 @@
 
 Skills for running more than one AI coding agent on the same repository without the agents
 stepping on each other. Built by ZzzZDevelopment from the workflow it uses to run a fleet of AI
-tools (Claude, Codex, Antigravity, Cursor and local models) on one codebase.
+tools (Claude, Codex, Antigravity, Cursor and local models) on one codebase — including Bedrock
+Minecraft world/add-on work that must stay split from fleet-host ops.
+
+How ZzzZDevelopment, this kit, and Minecraft ops connect: **[docs/fleet-map.md](../docs/fleet-map.md)**.
 
 ## What's inside
 
@@ -12,6 +15,7 @@ tools (Claude, Codex, Antigravity, Cursor and local models) on one codebase.
 | `session-close-out` | Ends a session with one honest log entry: what was verified, what still needs checking (with the exact command), and the next step. It leaves the status file alone while another agent is writing it. |
 | `pr-to-green` | Works an open pull request through conflicts, failing checks and review comments to a green state without force-pushing anyone's branch or skipping tests, then hands it back for a human to merge. |
 | `skill-canary` | Replies with one token line so you can check whether each AI tool you use can see your skills. |
+| `minecraft-ops` | Picks world/add-on vs fleet-host, pins community packs (version, license, SHA-256) instead of vendoring them, and refuses world saves, secrets, Java-edition stacks, and deploys from the wrong repo. |
 
 ## What it runs, sends and stores
 
@@ -38,6 +42,17 @@ project's `.agents/skills/` folder, or into the tool's global skills folder (for
 
 Then ask "skill canary" in each tool. Every tool that loaded the kit answers with
 `SKILL-CANARY-OK <tool>`.
+
+## Check the kit
+
+From the marketplace root (this git checkout):
+
+```bash
+python3 scripts/validate-kit.py
+```
+
+That is also the GitHub Actions check on pull requests. It confirms plugin JSON, skill
+frontmatter, README coverage and a no-secrets scan. It does not talk to the network.
 
 ## License
 

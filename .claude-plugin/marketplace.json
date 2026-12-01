@@ -6,8 +6,8 @@
     {
       "name": "zzzz-fleet-kit",
       "source": "./zzzz-fleet-kit",
-      "description": "Skills for running several AI coding agents on one repository without stepping on each other.",
-      "version": "0.1.0",
+      "description": "Skills for running several AI coding agents on one repository without stepping on each other, including Bedrock Minecraft ops.",
+      "version": "0.2.0",
       "author": { "name": "ZzzZDevelopment" },
       "category": "development"
     }

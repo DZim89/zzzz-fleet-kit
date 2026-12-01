@@ -1,11 +1,11 @@
 {
   "name": "zzzz-fleet-kit",
   "displayName": "ZzzZ Fleet Kit",
-  "version": "0.1.0",
-  "description": "Skills for running several AI coding agents on one repository without stepping on each other: scoped commits, session close-outs, PRs driven to green, and a cross-AI skill canary.",
+  "version": "0.2.0",
+  "description": "Skills for running several AI coding agents on one repository without stepping on each other: scoped commits, session close-outs, PRs driven to green, a cross-AI skill canary, and Bedrock Minecraft ops split from host deploy.",
   "author": {
     "name": "ZzzZDevelopment"
   },
   "license": "MIT",
-  "keywords": ["multi-agent", "git", "pull-requests", "workflow", "skills", "codex", "antigravity"]
+  "keywords": ["multi-agent", "git", "pull-requests", "workflow", "skills", "codex", "antigravity", "minecraft", "bedrock"]
 }
